@@ -1,0 +1,552 @@
+
+/* ==========================================
+   ECORAEE CLOUD - EVALUACIONES TÉCNICAS
+   Diseño institucional moderno
+========================================== */
+
+.dashboard:has(.evaluation-heading) {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  background: #f5f2f4;
+  min-height: 100vh;
+}
+
+/* ENCABEZADO */
+
+.evaluation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+}
+
+.evaluation-heading h1 {
+  color: #142b45;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.evaluation-heading p {
+  color: #718096;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* TARJETAS DE RESUMEN */
+
+.evaluation-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.evaluation-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 22px;
+  border: 1px solid #e9e5e8;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(20, 43, 69, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.evaluation-summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(20, 43, 69, 0.08);
+}
+
+.evaluation-summary-icon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+}
+
+.evaluation-summary-card.pending .evaluation-summary-icon {
+  background: #fff3df;
+  color: #c27a13;
+}
+
+.evaluation-summary-card.decided .evaluation-summary-icon {
+  background: #e8f5ec;
+  color: #268b50;
+}
+
+.evaluation-summary-card.total .evaluation-summary-icon {
+  background: #f5eaf0;
+  color: #910048;
+}
+
+.evaluation-summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.evaluation-summary-content span {
+  color: #718096;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.evaluation-summary-content h2 {
+  color: #142b45;
+  font-size: 27px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.evaluation-summary-content p {
+  color: #9aa3af;
+  font-size: 11px;
+  margin: 0;
+}
+
+/* TARJETAS PRINCIPALES */
+
+.dashboard:has(.evaluation-heading) > .content-card {
+  background: #ffffff;
+  border: 1px solid #e9e5e8;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(20, 43, 69, 0.035);
+}
+
+.dashboard:has(.evaluation-heading) > .content-card > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #142b45;
+  font-size: 17px;
+  font-weight: 750;
+  margin: 0 0 22px;
+}
+
+.dashboard:has(.evaluation-heading) > .content-card > h3 svg {
+  color: #910048;
+}
+
+/* TABLA DE INFORMES */
+
+.dashboard:has(.evaluation-heading) .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #edf0f3;
+  border-radius: 11px;
+}
+
+.dashboard:has(.evaluation-heading) .table-wrapper table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dashboard:has(.evaluation-heading) .table-wrapper th {
+  background: #f7f5f6;
+  color: #64748b;
+  padding: 15px 16px;
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  white-space: nowrap;
+}
+
+.dashboard:has(.evaluation-heading) .table-wrapper td {
+  padding: 16px;
+  border-top: 1px solid #edf0f3;
+  color: #475569;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.dashboard:has(.evaluation-heading) .table-wrapper tbody tr {
+  transition: background 0.2s ease;
+}
+
+.dashboard:has(.evaluation-heading) .table-wrapper tbody tr:hover {
+  background: #fcf8fa;
+}
+
+.dashboard:has(.evaluation-heading) .table-wrapper td:first-child {
+  color: #910048;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+/* ESTADO DE INFORME */
+
+.dashboard:has(.evaluation-heading) .table-wrapper td:nth-child(5) {
+  font-weight: 700;
+}
+
+.dashboard:has(.evaluation-heading) .table-wrapper td:nth-child(5):has(+ td) {
+  white-space: nowrap;
+}
+
+/* BOTÓN REVISAR */
+
+.dashboard:has(.evaluation-heading) .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid #ead5df;
+  border-radius: 8px;
+  background: #fbf4f7;
+  color: #910048;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dashboard:has(.evaluation-heading) .secondary-button:hover {
+  background: #910048;
+  border-color: #910048;
+  color: #ffffff;
+}
+
+/* DETALLE DEL DISPOSITIVO */
+
+.evaluation-device-details {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.evaluation-detail-item {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e9e5e8;
+  border-radius: 11px;
+  background: #faf9fa;
+}
+
+.evaluation-detail-item span {
+  display: block;
+  color: #8792a2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 9px;
+}
+
+.evaluation-detail-item p {
+  color: #142b45;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.evaluation-detail-item .evaluation-device-code {
+  color: #910048;
+}
+
+/* INFORME TÉCNICO */
+
+.evaluation-report {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.evaluation-section {
+  padding: 21px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 13px;
+}
+
+.evaluation-section-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 15px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.evaluation-section-header svg {
+  color: #910048;
+}
+
+.evaluation-section-header h4 {
+  color: #142b45;
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0;
+}
+
+/* INFORMACIÓN DEL INFORME */
+
+.evaluation-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.evaluation-info-item {
+  min-width: 0;
+  padding: 15px;
+  border-radius: 9px;
+  background: #f8f9fb;
+}
+
+.evaluation-info-item.full {
+  grid-column: 1 / -1;
+}
+
+.evaluation-info-item span {
+  display: block;
+  color: #7b8797;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.evaluation-info-item strong {
+  color: #142b45;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.evaluation-info-item p {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* CONDICIÓN DEL EQUIPO */
+
+.evaluation-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 20px;
+  background: #e8f5ec;
+  color: #268b50 !important;
+}
+
+/* COMPONENTES */
+
+.evaluation-component-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.evaluation-component {
+  padding: 17px;
+  border: 1px solid #e8eaf0;
+  border-radius: 11px;
+  background: #fafbfc;
+}
+
+.evaluation-component h5 {
+  color: #142b45;
+  font-size: 14px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e8eaf0;
+}
+
+.evaluation-component .evaluation-info-item {
+  margin-top: 9px;
+}
+
+.evaluation-empty {
+  padding: 18px;
+  border-radius: 9px;
+  background: #f8f9fb;
+  color: #8792a2;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* DECISIÓN FINAL */
+
+.evaluation-final-decision {
+  margin-top: 24px;
+  padding: 23px;
+  border: 1px solid #dcebe1;
+  border-radius: 14px;
+  background: #f5faf6;
+}
+
+.evaluation-final-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #dcebe1;
+}
+
+.evaluation-final-icon {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: #e0f0e5;
+  color: #268b50;
+}
+
+.evaluation-final-header h3 {
+  color: #142b45;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 5px;
+}
+
+.evaluation-final-header p {
+  color: #718096;
+  font-size: 12px;
+  margin: 0;
+}
+
+.evaluation-final-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  padding-top: 18px;
+}
+
+.evaluation-final-item {
+  padding: 15px;
+  border: 1px solid #e2ece5;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.evaluation-final-item span {
+  display: block;
+  color: #7b8797;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  margin-bottom: 9px;
+}
+
+.evaluation-final-item p {
+  color: #142b45;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.6;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.evaluation-final-item .evaluation-destination {
+  color: #268b50;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.evaluation-final-item .evaluation-decision-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #268b50;
+}
+
+.evaluation-observations {
+  grid-column: 1 / -1;
+}
+
+/* ESTADO VACÍO */
+
+.dashboard:has(.evaluation-heading) .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 20px;
+  text-align: center;
+  color: #8792a2;
+}
+
+.dashboard:has(.evaluation-heading) .empty-state svg {
+  color: #c5a0b3;
+  margin-bottom: 13px;
+}
+
+.dashboard:has(.evaluation-heading) .empty-state h3 {
+  color: #142b45;
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.dashboard:has(.evaluation-heading) .empty-state p {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .evaluation-device-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .evaluation-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard:has(.evaluation-heading) {
+    padding: 16px;
+    gap: 17px;
+  }
+
+  .evaluation-heading h1 {
+    font-size: 22px;
+  }
+
+  .evaluation-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-device-details,
+  .evaluation-info-grid,
+  .evaluation-component-list,
+  .evaluation-final-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .evaluation-info-item.full,
+  .evaluation-observations {
+    grid-column: auto;
+  }
+
+  .dashboard:has(.evaluation-heading) > .content-card {
+    padding: 16px;
+  }
+
+  .evaluation-section,
+  .evaluation-final-decision {
+    padding: 16px;
+  }
+}

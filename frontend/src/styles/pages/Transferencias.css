@@ -1,0 +1,255 @@
+
+/* ==========================================
+   ECORAEE CLOUD - TRANSFERENCIAS
+========================================== */
+
+.dashboard.transfers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  min-height: 100%;
+  background: #f5f2f4;
+}
+
+.transfers-page .page-heading h1,
+.transfers-page .page-heading h2 {
+  color: #142b45;
+  font-weight: 800;
+}
+
+.transfers-page .page-heading p {
+  color: #64748b;
+  margin-top: 6px;
+  line-height: 1.6;
+}
+
+/* TARJETAS DE RESUMEN */
+
+.transfers-page .dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.transfers-page .dashboard-cards .content-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid #e7e1e6;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(20, 43, 69, 0.05);
+}
+
+.transfers-page .dashboard-cards .content-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: #910048;
+}
+
+.transfers-page .dashboard-cards h3 {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.transfers-page .dashboard-cards h2 {
+  color: #142b45;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+/* CONTENEDORES */
+
+.transfers-page > .content-card {
+  padding: 23px;
+  background: #fff;
+  border: 1px solid #e7e1e6;
+  border-radius: 15px;
+  box-shadow: 0 4px 14px rgba(20, 43, 69, 0.04);
+}
+
+.transfers-page .content-card h2,
+.transfers-page .content-card h3 {
+  color: #142b45;
+  font-weight: 800;
+}
+
+.transfers-page .content-card h3 {
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+
+/* TABLAS */
+
+.transfers-page .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e8edf2;
+  border-radius: 11px;
+}
+
+.transfers-page table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.transfers-page table thead {
+  background: #f7f3f6;
+}
+
+.transfers-page table th {
+  padding: 15px 16px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.transfers-page table td {
+  padding: 15px 16px;
+  color: #475569;
+  font-size: 13px;
+  border-bottom: 1px solid #edf0f4;
+  vertical-align: middle;
+}
+
+.transfers-page table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.transfers-page table tbody tr:hover {
+  background: #fcf9fb;
+}
+
+.transfers-page table td:first-child {
+  color: #142b45;
+  font-weight: 700;
+}
+
+/* BOTONES */
+
+.transfers-page .primary-button,
+.transfers-page .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.transfers-page .primary-button {
+  color: #fff;
+  background: #910048;
+  border: 1px solid #910048;
+}
+
+.transfers-page .primary-button:hover {
+  background: #700038;
+  transform: translateY(-1px);
+}
+
+.transfers-page .secondary-button {
+  color: #142b45;
+  background: #fff;
+  border: 1px solid #d8dee8;
+}
+
+.transfers-page .secondary-button:hover {
+  background: #f1f5f9;
+}
+
+/* FORMULARIO */
+
+.transfers-page .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 18px;
+}
+
+.transfers-page .form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.transfers-page .form-grid input,
+.transfers-page .form-grid select,
+.transfers-page .form-grid textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  color: #142b45;
+  background: #fff;
+  border: 1px solid #d8dee8;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+}
+
+.transfers-page .form-grid input:focus,
+.transfers-page .form-grid select:focus,
+.transfers-page .form-grid textarea:focus {
+  border-color: #910048;
+  box-shadow: 0 0 0 3px rgba(145, 0, 72, 0.08);
+}
+
+.transfers-page .form-grid button {
+  justify-self: start;
+}
+
+/* MENSAJES VACÍOS */
+
+.transfers-page .table-wrapper td[colspan] {
+  padding: 28px 16px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+  .dashboard.transfers-page {
+    padding: 18px;
+  }
+
+  .transfers-page .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .transfers-page .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard.transfers-page {
+    padding: 13px;
+    gap: 16px;
+  }
+
+  .transfers-page > .content-card {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,552 @@
+
+/* ==========================================
+   ECORAEE CLOUD - GESTIÓN DE USUARIOS
+   Diseño institucional moderno
+========================================== */
+
+.dashboard.users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 28px;
+  background: #f5f2f4;
+}
+
+/* ENCABEZADO */
+
+.users-page .page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.users-page .page-heading h1 {
+  color: #142b45;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.users-page .page-heading p {
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* BOTONES PRINCIPALES */
+
+.users-page .primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 11px 18px;
+  border: 1px solid #910048;
+  border-radius: 9px;
+  background: #910048;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.users-page .primary-button:hover {
+  background: #710039;
+  border-color: #710039;
+  box-shadow: 0 5px 13px rgba(145, 0, 72, 0.16);
+  transform: translateY(-1px);
+}
+
+/* ESTADÍSTICAS */
+
+.users-page .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.users-page .stat-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e9e5e8;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(20, 43, 69, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.users-page .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(20, 43, 69, 0.08);
+}
+
+.users-page .stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.users-page .stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: #f5eaf0;
+  color: #910048;
+}
+
+.users-page .stat-card:nth-child(2) .stat-icon {
+  background: #e8f5ec;
+  color: #268b50;
+}
+
+.users-page .stat-card:nth-child(3) .stat-icon {
+  background: #fff3df;
+  color: #c27a13;
+}
+
+.users-page .stat-card:nth-child(4) .stat-icon {
+  background: #eaf0f8;
+  color: #315c8a;
+}
+
+.users-page .stat-card h2 {
+  color: #142b45;
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 5px;
+}
+
+.users-page .stat-card h3 {
+  color: #142b45;
+  font-size: 13px;
+  font-weight: 750;
+  margin: 0 0 5px;
+}
+
+.users-page .stat-card p {
+  color: #8792a2;
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* TARJETAS DE CONTENIDO */
+
+.users-page .content-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e9e5e8;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(20, 43, 69, 0.035);
+}
+
+/* CREDENCIALES */
+
+.users-page .credentials-card {
+  background: #fffafb;
+  border-color: #ead9e1;
+}
+
+.users-page .credentials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.users-page .credentials-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.users-page .credentials-title h3 {
+  color: #142b45;
+  font-size: 15px;
+  margin: 0;
+}
+
+.users-page .credentials-title p {
+  color: #8792a2;
+  font-size: 12px;
+  margin: 4px 0 0;
+}
+
+.users-page .credentials-data {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.users-page .credentials-data > div {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #eee4e9;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.users-page .credentials-data span {
+  display: block;
+  color: #8792a2;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.users-page .credentials-data strong,
+.users-page .credentials-data p {
+  color: #142b45;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* BOTONES DE ICONO */
+
+.users-page .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e8dce3;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #910048;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.users-page .icon-button:hover {
+  background: #f5eaf0;
+  border-color: #d8b6c7;
+}
+
+/* FORMULARIO */
+
+.users-page .user-form {
+  border-top: 3px solid #910048;
+}
+
+.users-page .form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.users-page .form-heading h3 {
+  color: #142b45;
+  font-size: 17px;
+  margin: 0;
+}
+
+.users-page .form-heading p {
+  color: #8792a2;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.users-page .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.users-page .user-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.users-page .user-input label {
+  color: #34445a;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.users-page .user-input input,
+.users-page .user-input select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #142b45;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.users-page .user-input input:focus,
+.users-page .user-input select:focus {
+  border-color: #910048;
+  box-shadow: 0 0 0 3px rgba(145, 0, 72, 0.08);
+}
+
+.users-page .user-input input::placeholder {
+  color: #a5adba;
+}
+
+.users-page .password-input {
+  position: relative;
+}
+
+.users-page .password-input input {
+  padding-right: 45px;
+}
+
+.users-page .password-help {
+  color: #8792a2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.users-page .user-error {
+  padding: 12px 14px;
+  border: 1px solid #f2caca;
+  border-radius: 8px;
+  background: #fff3f3;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.users-page .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f3;
+}
+
+.users-page .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 17px;
+  border: 1px solid #dfe4ea;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.users-page .secondary-button:hover {
+  background: #f5f6f8;
+}
+
+/* TABLA DE USUARIOS */
+
+.users-page .users-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.users-page .users-table-heading h3 {
+  color: #142b45;
+  font-size: 17px;
+  margin: 0;
+}
+
+.users-page .users-table-heading p {
+  color: #8792a2;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.users-page .table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #edf0f3;
+  border-radius: 11px;
+}
+
+.users-page .table-wrapper table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.users-page .table-wrapper th {
+  padding: 15px 16px;
+  background: #f7f5f6;
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.users-page .table-wrapper td {
+  padding: 15px 16px;
+  border-top: 1px solid #edf0f3;
+  color: #526174;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.users-page .table-wrapper tbody tr {
+  transition: background 0.2s ease;
+}
+
+.users-page .table-wrapper tbody tr:hover {
+  background: #fcf8fa;
+}
+
+.users-page .table-wrapper td:first-child {
+  color: #8792a2;
+  font-weight: 700;
+}
+
+.users-page .user-name {
+  color: #142b45;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.users-page .role-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #f5eaf0;
+  color: #910048;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ESTADOS */
+
+.users-page .user-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.users-page .user-status.active {
+  background: #e8f5ec;
+  color: #268b50;
+}
+
+.users-page .user-status.inactive {
+  background: #fff0ef;
+  color: #bd4545;
+}
+
+/* ACCIONES */
+
+.users-page .user-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.users-page .action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid #e4e8ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #526174;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.users-page .action-button:hover {
+  border-color: #d9b5c7;
+  background: #f9f0f4;
+  color: #910048;
+}
+
+.users-page .action-button.delete:hover {
+  border-color: #f1caca;
+  background: #fff0ef;
+  color: #c03939;
+}
+
+/* TABLA VACÍA */
+
+.users-page .empty-users {
+  padding: 35px 15px !important;
+  color: #8792a2 !important;
+  text-align: center;
+  font-size: 13px !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .users-page .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard.users-page {
+    padding: 16px;
+    gap: 17px;
+  }
+
+  .users-page .page-heading h1 {
+    font-size: 22px;
+  }
+
+  .users-page .stats-grid,
+  .users-page .form-grid,
+  .users-page .credentials-data {
+    grid-template-columns: 1fr;
+  }
+
+  .users-page .content-card {
+    padding: 16px;
+  }
+
+  .users-page .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .users-page .form-actions button {
+    width: 100%;
+  }
+
+  .users-page .primary-button {
+    width: 100%;
+  }
+}
+

@@ -1,0 +1,245 @@
+
+/* ==========================================
+   ECORAEE CLOUD - CENTROS DE ACOPIO
+========================================== */
+
+.dashboard.centers-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px;
+  background: #f5f2f4;
+  min-height: 100%;
+}
+
+.centers-page .page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.centers-page .page-heading h1,
+.centers-page .page-heading h2 {
+  color: #142b45;
+  font-weight: 800;
+}
+
+.centers-page .page-heading p {
+  color: #64748b;
+  margin-top: 6px;
+}
+
+.centers-page .primary-button,
+.centers-page .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.centers-page .primary-button {
+  background: #910048;
+  color: #fff;
+  border: 1px solid #910048;
+}
+
+.centers-page .primary-button:hover {
+  background: #700038;
+  transform: translateY(-1px);
+}
+
+.centers-page .secondary-button {
+  background: #fff;
+  color: #142b45;
+  border: 1px solid #d8dee8;
+}
+
+.centers-page .secondary-button:hover {
+  background: #f1f5f9;
+}
+
+.centers-page .content-card {
+  background: #fff;
+  border: 1px solid #e7e1e6;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 15px rgba(20, 43, 69, 0.04);
+}
+
+.centers-page .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.centers-page .form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.centers-page .form-grid input,
+.centers-page .form-grid select,
+.centers-page .form-grid textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #d8dee8;
+  border-radius: 9px;
+  background: #fff;
+  color: #142b45;
+  outline: none;
+  font: inherit;
+}
+
+.centers-page .form-grid input:focus,
+.centers-page .form-grid select:focus,
+.centers-page .form-grid textarea:focus {
+  border-color: #910048;
+  box-shadow: 0 0 0 3px rgba(145, 0, 72, 0.09);
+}
+
+.centers-page .form-grid button {
+  justify-self: start;
+}
+
+.centers-page .table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.centers-page .table-toolbar h2 {
+  color: #142b45;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.centers-page .table-toolbar input {
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #d8dee8;
+  border-radius: 9px;
+  outline: none;
+}
+
+.centers-page .table-toolbar input:focus {
+  border-color: #910048;
+}
+
+.centers-page .cards-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.centers-page .center-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #e8e1e7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(20, 43, 69, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.centers-page .center-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(20, 43, 69, 0.09);
+}
+
+.centers-page .center-card h3 {
+  color: #142b45;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.centers-page .center-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.centers-page .center-card strong {
+  color: #334155;
+}
+
+.centers-page .center-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f4;
+}
+
+.centers-page .center-actions .secondary-button {
+  flex: 1;
+  min-width: 110px;
+}
+
+.centers-page .center-actions .secondary-button:last-child {
+  color: #b4233c;
+  border-color: #f0cbd2;
+}
+
+.centers-page .center-actions .secondary-button:last-child:hover {
+  background: #fff1f2;
+}
+
+.centers-page .device-empty {
+  padding: 35px 15px;
+  color: #64748b;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+@media (max-width: 850px) {
+  .centers-page .cards-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard.centers-page {
+    padding: 16px;
+  }
+
+  .centers-page .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .centers-page .content-card {
+    padding: 16px;
+  }
+
+  .centers-page .center-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .centers-page .center-actions .secondary-button {
+    width: 100%;
+  }
+}
