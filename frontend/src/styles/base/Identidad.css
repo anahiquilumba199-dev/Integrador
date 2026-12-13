@@ -1,0 +1,73 @@
+
+:root {
+  /* Identidad institucional UIDE (alias compatibles) */
+  --uide-vino: #910048;
+  --uide-vino-oscuro: #690033;
+  --uide-vino-suave: #f8eaf0;
+  --uide-dorado: #eaaa00;
+  --uide-dorado-suave: #fff5dc;
+  --uide-azul: #142b45;
+  --uide-azul-suave: #eaf0f7;
+
+  /* Identidad ambiental EcoRAEE */
+  --eco-verde: #268b50;
+  --eco-verde-claro: #eaf5ed;
+
+  /* Colores generales */
+  --fondo: #f5f2f4;
+  --superficie: #ffffff;
+  --texto: #263442;
+  --texto-secundario: #687583;
+  --borde: #e7e1e5;
+
+  /* Estados */
+  --exito: #268b50;
+  --advertencia: #eaaa00;
+  --error: #c03945;
+
+  /* Sombras */
+  --sombra: 0 10px 35px rgba(20, 43, 69, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* Botones principales */
+.btn-uide,
+.solicitud-enviar {
+  background: var(--uide-vino);
+  color: white;
+  border-color: var(--uide-vino);
+}
+
+.btn-uide:hover,
+.solicitud-enviar:hover:not(:disabled) {
+  background: var(--uide-vino-oscuro);
+  border-color: var(--uide-vino-oscuro);
+}
+
+/* Elementos destacados */
+.acento-dorado {
+  color: var(--uide-dorado);
+}
+
+.acento-verde {
+  color: var(--eco-verde);
+}
+
+/* Enlaces */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Selección de texto */
+::selection {
+  background: var(--uide-vino);
+  color: white;
+}

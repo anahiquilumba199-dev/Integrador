@@ -1,0 +1,784 @@
+/* =========================================
+   ECORAEE CLOUD - SOLICITUD DE REVISIÓN
+========================================= */
+
+:root {
+  --sol-vino: #910048;
+  --sol-vino-oscuro: #700039;
+  --sol-dorado: #EAAA00;
+  --sol-azul: #142B45;
+  --sol-verde: #268B50;
+  --sol-verde-claro: #EAF5ED;
+  --sol-fondo: #F6F5F7;
+  --sol-blanco: #FFFFFF;
+  --sol-texto: #263442;
+  --sol-secundario: #74818D;
+  --sol-borde: #E6E3E8;
+  --sol-sombra: 0 12px 35px rgba(20, 43, 69, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.solicitud-page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--sol-fondo);
+  color: var(--sol-texto);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.solicitud-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 82px;
+  padding: 12px 7%;
+  border-bottom: 3px solid var(--sol-dorado);
+  background: var(--sol-blanco);
+  box-shadow: 0 3px 18px rgba(20, 43, 69, 0.05);
+}
+
+.solicitud-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sol-vino);
+  text-decoration: none;
+}
+
+.solicitud-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: var(--sol-verde-claro);
+  color: var(--sol-verde);
+  font-size: 1.35rem;
+}
+
+.solicitud-logo > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.solicitud-logo strong {
+  color: var(--sol-vino);
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.solicitud-logo small {
+  color: var(--sol-secundario);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.solicitud-volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid var(--sol-borde);
+  border-radius: 30px;
+  background: var(--sol-blanco);
+  color: var(--sol-azul);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.solicitud-volver:hover {
+  border-color: var(--sol-vino);
+  background: var(--sol-vino);
+  color: var(--sol-blanco);
+}
+
+/* =========================================
+   CONTENIDO GENERAL
+========================================= */
+
+.solicitud-contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 55px;
+  width: 100%;
+  max-width: 1390px;
+  margin: 0 auto;
+  padding: 65px 6% 85px;
+}
+
+/* =========================================
+   PRESENTACIÓN IZQUIERDA
+========================================= */
+
+.solicitud-introduccion {
+  position: sticky;
+  top: 35px;
+  padding: 12px 0;
+}
+
+.solicitud-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 9px 14px;
+  border: 1px solid rgba(38, 139, 80, 0.18);
+  border-radius: 30px;
+  background: var(--sol-verde-claro);
+  color: var(--sol-verde);
+  font-size: 0.73rem;
+  font-weight: 850;
+  letter-spacing: 1.4px;
+}
+
+.solicitud-introduccion h1 {
+  margin: 0 0 22px;
+  color: var(--sol-azul);
+  font-size: clamp(2.25rem, 3.7vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.17;
+  letter-spacing: -1.5px;
+}
+
+.solicitud-introduccion h1 span {
+  color: var(--sol-vino);
+}
+
+.solicitud-introduccion > p {
+  margin: 0;
+  color: var(--sol-secundario);
+  font-size: 0.96rem;
+  line-height: 1.9;
+}
+
+/* =========================================
+   PASOS DEL PROCESO
+========================================= */
+
+.solicitud-pasos {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 36px;
+}
+
+.solicitud-paso {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 17px;
+  border: 1px solid var(--sol-borde);
+  border-radius: 12px;
+  background: var(--sol-blanco);
+  box-shadow: 0 5px 18px rgba(20, 43, 69, 0.035);
+  transition: all 0.25s ease;
+}
+
+.solicitud-paso:hover {
+  border-color: rgba(38, 139, 80, 0.3);
+  transform: translateX(4px);
+  box-shadow: 0 8px 20px rgba(20, 43, 69, 0.07);
+}
+
+.solicitud-paso > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: var(--sol-verde-claro);
+  color: var(--sol-verde);
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.solicitud-paso:nth-child(2) > span {
+  background: #F8EAF1;
+  color: var(--sol-vino);
+}
+
+.solicitud-paso:nth-child(3) > span {
+  background: #FFF5D9;
+  color: #987000;
+}
+
+.solicitud-paso div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.solicitud-paso strong {
+  color: var(--sol-azul);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.solicitud-paso small {
+  color: var(--sol-secundario);
+  font-size: 0.79rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   TARJETA DEL FORMULARIO
+========================================= */
+
+.solicitud-formulario-card {
+  width: 100%;
+  padding: 38px;
+  border: 1px solid var(--sol-borde);
+  border-radius: 17px;
+  background: var(--sol-blanco);
+  box-shadow: var(--sol-sombra);
+}
+
+.solicitud-formulario-titulo {
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--sol-borde);
+}
+
+.solicitud-formulario-titulo > span {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--sol-vino);
+  font-size: 0.72rem;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.solicitud-formulario-titulo h2 {
+  margin: 0 0 9px;
+  color: var(--sol-azul);
+  font-size: 1.8rem;
+  font-weight: 850;
+}
+
+.solicitud-formulario-titulo p {
+  margin: 0;
+  color: var(--sol-secundario);
+  font-size: 0.84rem;
+}
+
+/* =========================================
+   SUBTÍTULOS DE SECCIÓN
+========================================= */
+
+.solicitud-seccion-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 19px;
+}
+
+.solicitud-seccion-titulo > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #F8EAF1;
+  color: var(--sol-vino);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.solicitud-seccion-titulo h3 {
+  margin: 0;
+  color: var(--sol-azul);
+  font-size: 1.03rem;
+  font-weight: 800;
+}
+
+/* =========================================
+   CAMPOS DEL FORMULARIO
+========================================= */
+
+.solicitud-formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.solicitud-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.solicitud-campo label {
+  color: var(--sol-azul);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.solicitud-campo input,
+.solicitud-campo select,
+.solicitud-campo textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 49px;
+  padding: 12px 14px;
+  border: 1px solid var(--sol-borde);
+  border-radius: 8px;
+  outline: none;
+  background: #FBFAFB;
+  color: var(--sol-texto);
+  font-family: inherit;
+  font-size: 0.89rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.solicitud-campo input::placeholder,
+.solicitud-campo textarea::placeholder {
+  color: #A0A8AF;
+}
+
+.solicitud-campo input:focus,
+.solicitud-campo select:focus,
+.solicitud-campo textarea:focus {
+  border-color: var(--sol-vino);
+  background: var(--sol-blanco);
+  box-shadow: 0 0 0 4px rgba(145, 0, 72, 0.07);
+}
+
+.solicitud-campo select {
+  cursor: pointer;
+}
+
+.solicitud-campo textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.solicitud-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+/* =========================================
+   MENSAJES DE ESTADO
+========================================= */
+
+.solicitud-mensaje {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.solicitud-mensaje > i {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 1.2rem;
+}
+
+.solicitud-mensaje.exito {
+  border: 1px solid #C7E4D0;
+  background: #EFF9F1;
+  color: #236B3F;
+}
+
+.solicitud-mensaje.exito > i {
+  color: var(--sol-verde);
+}
+
+.solicitud-mensaje.error {
+  border: 1px solid #F0C9CD;
+  background: #FFF3F4;
+  color: #A62D3A;
+}
+
+.solicitud-mensaje.error > i {
+  color: #B52F3D;
+}
+
+.solicitud-mensaje strong {
+  display: inline-block;
+  margin-bottom: 3px;
+  font-weight: 850;
+}
+
+.solicitud-mensaje p {
+  margin: 3px 0;
+}
+
+.solicitud-mensaje small {
+  display: block;
+  margin-top: 7px;
+}
+
+/* =========================================
+   AVISO INFORMATIVO
+========================================= */
+
+.solicitud-aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 5px;
+  padding: 15px;
+  border-left: 4px solid var(--sol-dorado);
+  border-radius: 0 9px 9px 0;
+  background: #FFFAEC;
+}
+
+.solicitud-aviso > i {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #A77B0A;
+  font-size: 1.05rem;
+}
+
+.solicitud-aviso p {
+  margin: 0;
+  color: #71613A;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+/* =========================================
+   BOTÓN ENVIAR
+========================================= */
+
+.solicitud-enviar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 8px;
+  padding: 0 20px;
+  border: 1px solid var(--sol-vino);
+  border-radius: 9px;
+  background: var(--sol-vino);
+  color: var(--sol-blanco);
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 7px 17px rgba(145, 0, 72, 0.14);
+  transition: all 0.25s ease;
+}
+
+.solicitud-enviar:hover:not(:disabled) {
+  border-color: var(--sol-vino-oscuro);
+  background: var(--sol-vino-oscuro);
+  box-shadow: 0 10px 22px rgba(145, 0, 72, 0.2);
+  transform: translateY(-2px);
+}
+
+.solicitud-enviar:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.solicitud-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 85px;
+  padding: 20px;
+  border-top: 4px solid var(--sol-dorado);
+  background: var(--sol-azul);
+  text-align: center;
+}
+
+.solicitud-footer p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.83rem;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+  .solicitud-contenido {
+    gap: 35px;
+    padding-right: 4%;
+    padding-left: 4%;
+  }
+
+  .solicitud-formulario-card {
+    padding: 30px;
+  }
+
+  .solicitud-introduccion h1 {
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .solicitud-contenido {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+    gap: 35px;
+    padding: 45px 25px 65px;
+  }
+
+  .solicitud-introduccion {
+    position: static;
+  }
+
+  .solicitud-introduccion h1 {
+    max-width: 650px;
+    font-size: 2.7rem;
+  }
+
+  .solicitud-pasos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .solicitud-paso {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 580px) {
+  .solicitud-header {
+    min-height: 72px;
+    padding: 10px 17px;
+  }
+
+  .solicitud-logo-icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .solicitud-logo strong {
+    font-size: 0.95rem;
+  }
+
+  .solicitud-logo small {
+    font-size: 0.64rem;
+  }
+
+  .solicitud-volver {
+    min-height: 38px;
+    padding: 0 11px;
+    font-size: 0.76rem;
+  }
+
+  .solicitud-contenido {
+    padding: 38px 17px 50px;
+  }
+
+  .solicitud-introduccion h1 {
+    font-size: 2.15rem;
+  }
+
+  .solicitud-introduccion > p {
+    font-size: 0.91rem;
+  }
+
+  .solicitud-pasos {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .solicitud-paso {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .solicitud-formulario-card {
+    padding: 25px 18px;
+    border-radius: 13px;
+  }
+
+  .solicitud-formulario-titulo h2 {
+    font-size: 1.55rem;
+  }
+
+  .solicitud-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .solicitud-seccion-titulo {
+    margin-top: 22px;
+  }
+
+  .solicitud-campo input,
+  .solicitud-campo select,
+  .solicitud-campo textarea {
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .solicitud-logo small {
+    display: none;
+  }
+
+  .solicitud-volver {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 0.7rem;
+  }
+
+  .solicitud-formulario-card {
+    padding: 21px 14px;
+  }
+}
+/* EVIDENCIAS FOTOGRÁFICAS */
+
+.solicitud-evidencias > p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 5px 0 12px;
+}
+
+.evidencias-selector {
+  min-height: 125px;
+  border: 2px dashed #a9b8c5;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 20px;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.evidencias-selector:hover {
+  border-color: #910048;
+  background: #fff7fb;
+}
+
+.evidencias-selector i {
+  font-size: 27px;
+  color: #910048;
+}
+
+.evidencias-selector strong {
+  color: #142b45;
+}
+
+.evidencias-selector span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.evidencias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.evidencia-item {
+  position: relative;
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+
+.evidencia-item img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+}
+
+.evidencia-item > button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 27px;
+  height: 27px;
+  border: none;
+  border-radius: 50%;
+  background: #910048;
+  color: white;
+  cursor: pointer;
+}
+
+.evidencia-item > span {
+  display: block;
+  padding: 7px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  color: #475569;
+}
+.request-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.request-evidence-item {
+  display: block;
+  text-decoration: none;
+  color: #142b45;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.request-evidence-item img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  display: block;
+}
+
+.request-evidence-item span {
+  display: block;
+  padding: 8px;
+  font-size: 12px;
+}

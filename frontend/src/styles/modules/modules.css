@@ -1,0 +1,250 @@
+﻿
+/* INVENTARIO CONECTADO A INGRESOS */
+
+.inventory-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.inventory-eyebrow {
+  color: #910048;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.inventory-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.inventory-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid #ece8eb;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.inventory-stat-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+
+.inventory-stat-icon.blue {
+  background: var(--uide-azul-suave, #eaf0f7);
+  color: var(--uide-azul-medio, #28547c);
+}
+
+.inventory-stat-icon.orange {
+  background: var(--uide-dorado-suave, #fff5dc);
+  color: var(--uide-dorado-oscuro, #966900);
+}
+
+.inventory-stat-icon.green {
+  background: #eaf5ed;
+  color: #268b50;
+}
+
+.inventory-stat-icon.red {
+  background: #fbecee;
+  color: #bd3e50;
+}
+
+.inventory-stat span {
+  display: block;
+  color: #77818d;
+  font-size: 11px;
+}
+
+.inventory-stat strong {
+  display: block;
+  margin-top: 5px;
+  color: #142b45;
+  font-size: 23px;
+}
+
+.inventory-content {
+  padding: 22px;
+}
+
+.inventory-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.inventory-toolbar h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #142b45;
+  font-size: 17px;
+}
+
+.inventory-toolbar h3 svg {
+  color: #910048;
+}
+
+.inventory-toolbar p {
+  margin: 6px 0 0;
+  color: #818a95;
+  font-size: 12px;
+}
+
+.inventory-filters {
+  display: flex;
+  gap: 10px;
+}
+
+.inventory-search {
+  min-width: 230px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #e7e7e9;
+  border-radius: 8px;
+  color: #89929b;
+}
+
+.inventory-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: #142b45;
+  font-size: 11px;
+}
+
+.inventory-filters select {
+  min-height: 39px;
+  padding: 0 10px;
+  border: 1px solid #e7e7e9;
+  border-radius: 8px;
+  background: #fff;
+  color: #526172;
+  font-size: 11px;
+}
+
+.inventory-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.inventory-table th {
+  padding: 13px 11px;
+  background: #f8f6f8;
+  color: #687583;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.inventory-table td {
+  padding: 14px 11px;
+  border-bottom: 1px solid #f0edf0;
+  color: #526172;
+  font-size: 11px;
+}
+
+.inventory-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #910048;
+}
+
+.inventory-condition {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.inventory-condition.pending {
+  background: #fff4df;
+  color: #a66c10;
+}
+
+.inventory-condition.stored {
+  background: #eaf5ed;
+  color: #268b50;
+}
+
+.inventory-condition.damaged {
+  background: #fbecee;
+  color: #bd3e50;
+}
+
+.inventory-empty {
+  padding: 30px !important;
+  color: #89929b !important;
+  text-align: center;
+  white-space: normal;
+}
+
+.inventory-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 15px;
+  color: #818a95;
+  font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+  .inventory-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-toolbar {
+    flex-direction: column;
+  }
+
+  .inventory-filters {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .inventory-search {
+    flex: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .inventory-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-content {
+    padding: 15px;
+  }
+
+  .inventory-filters select {
+    width: 100%;
+  }
+
+  .inventory-footer {
+    flex-direction: column;
+  }
+}

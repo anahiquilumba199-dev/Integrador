@@ -1,0 +1,892 @@
+
+/* ==========================================
+   ECORAEE CLOUD - MI BANDEJA DE TRABAJO
+   Diseño institucional y adaptable
+========================================== */
+
+.dashboard.technician-work-page {
+  width: 100%;
+  min-width: 0;
+  color: #26384b;
+}
+
+/* ENCABEZADO */
+.technician-work-page .page-heading {
+  margin-bottom: 26px;
+}
+
+.technician-work-page .page-heading h1 {
+  margin: 0 0 8px;
+  color: #142b45;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.technician-work-page .page-heading p {
+  margin: 0;
+  color: #687586;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* TARJETAS DE RESUMEN */
+.technician-work-page .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 26px;
+}
+
+.technician-work-page .stat-card {
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(20, 43, 69, 0.045);
+}
+
+.technician-work-page .stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.technician-work-page .stat-card h3,
+.technician-work-page .stat-card p {
+  margin: 0;
+}
+
+.technician-work-page .stat-card h3 {
+  color: #738092;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.technician-work-page .stat-card strong {
+  display: block;
+  color: #142b45;
+  font-size: 29px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.technician-work-page .stat-card p {
+  margin-top: 7px;
+  color: #8791a0;
+  font-size: 12px;
+}
+
+.technician-work-page .stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+
+.technician-work-page .technician-blue {
+  color: #285c91;
+  background: #eaf2fb;
+}
+
+.technician-work-page .technician-gold {
+  color: #a87500;
+  background: #fff5dc;
+}
+
+.technician-work-page .technician-orange {
+  color: #bd6427;
+  background: #fff0e5;
+}
+
+.technician-work-page .technician-green {
+  color: #268b50;
+  background: #eaf5ed;
+}
+
+/* TARJETA PRINCIPAL */
+.technician-work-page .content-card {
+  min-width: 0;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(20, 43, 69, 0.05);
+}
+
+.technician-work-page .technician-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.technician-work-page .technician-section-header h2,
+.technician-work-page .technician-section-header h3 {
+  margin: 0 0 7px;
+  color: #142b45;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.technician-work-page .technician-section-header p {
+  margin: 0;
+  color: #778293;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* BÚSQUEDA Y FILTROS */
+.technician-work-page .task-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(180px, 240px);
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 17px;
+  background: #f8f9fb;
+  border: 1px solid #e9edf2;
+  border-radius: 11px;
+}
+
+.technician-work-page .task-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.technician-work-page .task-search input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px 0 42px;
+  color: #26384b;
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.technician-work-page .task-search svg {
+  position: absolute;
+  left: 14px;
+  color: #8993a1;
+  pointer-events: none;
+}
+
+.technician-work-page .task-toolbar select,
+.technician-work-page .task-toolbar input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 13px;
+  color: #34465a;
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.technician-work-page .task-toolbar input:focus,
+.technician-work-page .task-toolbar select:focus,
+.technician-work-page .task-search input:focus {
+  border-color: #910048;
+  box-shadow: 0 0 0 3px rgba(145, 0, 72, 0.08);
+}
+
+/* TABLA DE TAREAS */
+.technician-work-page .technician-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e8eaf0;
+  border-radius: 10px;
+}
+
+.technician-work-page .technician-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.technician-work-page .technician-table thead {
+  background: #f5f2f4;
+}
+
+.technician-work-page .technician-table th {
+  padding: 15px 14px;
+  color: #526174;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid #e7e9ee;
+}
+
+.technician-work-page .technician-table td {
+  padding: 15px 14px;
+  color: #526174;
+  font-size: 13px;
+  line-height: 1.5;
+  vertical-align: middle;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.technician-work-page .technician-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.technician-work-page .technician-table tbody tr:hover {
+  background: #fcf8fa;
+}
+
+.technician-work-page .technician-table td strong {
+  color: #142b45;
+  font-weight: 700;
+}
+
+/* PRIORIDADES */
+.technician-work-page .task-priority {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.technician-work-page .task-priority.alta {
+  color: #a52c36;
+  background: #fdebed;
+}
+
+.technician-work-page .task-priority.media {
+  color: #946300;
+  background: #fff4d7;
+}
+
+.technician-work-page .task-priority.baja {
+  color: #34704c;
+  background: #eaf5ed;
+}
+
+/* ESTADOS */
+.technician-work-page .technician-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #f0f2f5;
+  color: #5f6b7a;
+}
+
+.technician-work-page .technician-status.pendiente {
+  color: #946300;
+  background: #fff4d7;
+}
+
+.technician-work-page .technician-status.aceptada {
+  color: #285c91;
+  background: #eaf2fb;
+}
+
+.technician-work-page .technician-status.en-proceso,
+.technician-work-page .technician-status.en_proceso {
+  color: #a65a22;
+  background: #fff0e5;
+}
+
+.technician-work-page .technician-status.completada {
+  color: #267345;
+  background: #eaf5ed;
+}
+
+.technician-work-page .technician-status.devuelta {
+  color: #a52c36;
+  background: #fdebed;
+}
+
+/* PROGRESO */
+.technician-work-page .task-progress-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 100px;
+}
+
+.technician-work-page .task-progress-cell > span:not(.task-progress-track) {
+  color: #526174;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.technician-work-page .task-progress-track {
+  display: block;
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  background: #e9edf2;
+  border-radius: 20px;
+}
+
+.technician-work-page .task-progress-fill {
+  display: block;
+  height: 100%;
+  background: #268b50;
+  border-radius: inherit;
+  transition: width 0.25s ease;
+}
+
+/* BOTÓN DE DETALLE */
+.technician-work-page .task-detail-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 12px;
+  color: #910048;
+  background: #fff4f8;
+  border: 1px solid #f0d4e1;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.technician-work-page .task-detail-button:hover {
+  color: #ffffff;
+  background: #910048;
+  border-color: #910048;
+}
+
+/* ESTADO VACÍO */
+.technician-work-page .history-empty {
+  padding: 35px 20px;
+  color: #778293;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* AVISO DEMOSTRATIVO */
+.technician-work-page .technician-demo-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 15px;
+  color: #526174;
+  background: #f5f7fa;
+  border: 1px solid #e8edf2;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   MODAL DE DIAGNÓSTICO
+========================================== */
+
+.technician-work-page .task-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(15, 28, 43, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.technician-work-page .task-modal {
+  width: min(1000px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+}
+
+.technician-work-page .task-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 19px 24px;
+  color: #ffffff;
+  background: #142b45;
+}
+
+.technician-work-page .task-modal-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.technician-work-page .task-close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.technician-work-page .task-close-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.technician-work-page .diagnostic-device-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 24px;
+  padding: 17px;
+  background: #f8f9fb;
+  border: 1px solid #e8edf2;
+  border-radius: 11px;
+}
+
+.technician-work-page .diagnostic-device-info > div {
+  min-width: 0;
+}
+
+.technician-work-page .diagnostic-device-info strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #7a8492;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.technician-work-page .diagnostic-device-info span {
+  color: #26384b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* INICIO DEL DIAGNÓSTICO */
+.technician-work-page .diagnostic-start {
+  margin: 20px 24px;
+  padding: 22px;
+  text-align: center;
+  background: #fbf8fa;
+  border: 1px solid #f0e4ea;
+  border-radius: 12px;
+}
+
+.technician-work-page .diagnostic-start h3 {
+  margin: 0 0 8px;
+  color: #142b45;
+  font-size: 17px;
+}
+
+.technician-work-page .diagnostic-start p {
+  margin: 0 0 17px;
+  color: #718092;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ETAPAS */
+.technician-work-page .diagnostic-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 24px;
+}
+
+.technician-work-page .diagnostic-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px;
+  color: #7b8795;
+  background: #f5f6f8;
+  border: 1px solid #e8eaf0;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.technician-work-page .diagnostic-step.active {
+  color: #910048;
+  background: #fff4f8;
+  border-color: #e8b9cf;
+}
+
+.technician-work-page .diagnostic-step.done {
+  color: #267345;
+  background: #eaf5ed;
+  border-color: #cce6d4;
+}
+
+/* PROGRESO DEL DIAGNÓSTICO */
+.technician-work-page .diagnostic-progress {
+  margin: 20px 24px;
+  padding: 17px;
+  background: #f8f9fb;
+  border: 1px solid #e8edf2;
+  border-radius: 10px;
+}
+
+.technician-work-page .diagnostic-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 11px;
+  color: #526174;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* FORMULARIOS */
+.technician-work-page .diagnostic-form {
+  margin: 20px 24px;
+  padding: 21px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 11px;
+}
+
+.technician-work-page .diagnostic-form h3 {
+  margin: 0 0 17px;
+  color: #142b45;
+  font-size: 16px;
+}
+
+.technician-work-page .diagnostic-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 15px;
+  color: #526174;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.technician-work-page .diagnostic-form input,
+.technician-work-page .diagnostic-form select,
+.technician-work-page .diagnostic-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: #26384b;
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+.technician-work-page .diagnostic-form textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.technician-work-page .diagnostic-form input:focus,
+.technician-work-page .diagnostic-form select:focus,
+.technician-work-page .diagnostic-form textarea:focus {
+  border-color: #910048;
+  box-shadow: 0 0 0 3px rgba(145, 0, 72, 0.08);
+}
+
+.technician-work-page .diagnostic-hint {
+  margin-top: 13px;
+  padding: 12px 14px;
+  color: #526174;
+  background: #f5f7fa;
+  border-left: 3px solid #eaaa00;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* COMPONENTES */
+.technician-work-page .component-entry {
+  min-width: 0;
+  margin: 15px 0;
+  padding: 16px;
+  border: 1px solid #e4e8ed;
+  border-radius: 9px;
+}
+
+.technician-work-page .component-entry legend {
+  padding: 0 7px;
+  color: #142b45;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.technician-work-page .component-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.technician-work-page .component-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: #f8f9fb;
+  border: 1px solid #e8edf2;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.technician-work-page .component-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #a52c36;
+  background: #fdebed;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.technician-work-page .diagnostic-empty {
+  padding: 15px;
+  color: #8791a0;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* RESUMEN FINAL */
+.technician-work-page .final-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.technician-work-page .final-review > div {
+  min-width: 0;
+  padding: 13px;
+  background: #f8f9fb;
+  border-radius: 8px;
+}
+
+.technician-work-page .final-review dt {
+  margin-bottom: 6px;
+  color: #778293;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.technician-work-page .final-review dd {
+  margin: 0;
+  color: #26384b;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* BOTONES */
+.technician-work-page .primary-button,
+.technician-work-page .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.technician-work-page .primary-button {
+  color: #ffffff;
+  background: #910048;
+  border: 1px solid #910048;
+}
+
+.technician-work-page .primary-button:hover {
+  background: #74003a;
+  border-color: #74003a;
+}
+
+.technician-work-page .secondary-button {
+  color: #34465a;
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+}
+
+.technician-work-page .secondary-button:hover {
+  color: #910048;
+  background: #fff4f8;
+  border-color: #e8b9cf;
+}
+
+.technician-work-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ACCIONES DEL DIAGNÓSTICO */
+.technician-work-page .diagnostic-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 24px;
+  border-top: 1px solid #e8eaf0;
+}
+
+.technician-work-page .diagnostic-actions-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.technician-work-page .diagnostic-save-note {
+  margin: 0 24px 20px;
+  color: #778293;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ESTADOS ESPECIALES */
+.technician-work-page .diagnostic-paused,
+.technician-work-page .diagnostic-completed {
+  margin: 24px;
+  padding: 24px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.technician-work-page .diagnostic-paused {
+  color: #946300;
+  background: #fff8e8;
+  border: 1px solid #f4e3b9;
+}
+
+.technician-work-page .diagnostic-completed {
+  color: #267345;
+  background: #eaf5ed;
+  border: 1px solid #cce6d4;
+}
+
+.technician-work-page .diagnostic-paused h3,
+.technician-work-page .diagnostic-completed h3 {
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+
+.technician-work-page .diagnostic-paused p,
+.technician-work-page .diagnostic-completed p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+  .technician-work-page .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .technician-work-page .content-card {
+    padding: 15px;
+  }
+
+  .technician-work-page .task-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .technician-work-page .diagnostic-device-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 15px;
+  }
+
+  .technician-work-page .diagnostic-steps {
+    grid-template-columns: 1fr;
+    margin: 15px;
+  }
+
+  .technician-work-page .diagnostic-form,
+  .technician-work-page .diagnostic-progress,
+  .technician-work-page .diagnostic-start {
+    margin: 15px;
+  }
+
+  .technician-work-page .diagnostic-actions {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .technician-work-page .diagnostic-actions-right {
+    justify-content: stretch;
+  }
+
+  .technician-work-page .diagnostic-actions button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .technician-work-page .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .technician-work-page .diagnostic-device-info,
+  .technician-work-page .final-review {
+    grid-template-columns: 1fr;
+  }
+
+  .technician-work-page .task-modal-overlay {
+    padding: 8px;
+  }
+
+  .technician-work-page .task-modal-header {
+    padding: 15px;
+  }
+
+  .technician-work-page .diagnostic-demo-note {
+    font-size: 11px;
+  }
+}

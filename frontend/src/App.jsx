@@ -1,43 +1,56 @@
-
-import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+﻿
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 import { useAuth } from "./context/useAuth";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./components/Layout";
+import Salidas from "./pages/operaciones/Salidas";
+import Transferencias from "./pages/operaciones/Transferencias";
 
-// Páginas públicas
-import Login from "./pages/Login";
+// Paginas publicas
+import Login from "./pages/acceso/Login";
+import Inicio from "./pages/acceso/Inicio";
+import SolicitudRevision from "./pages/solicitudes/SolicitudRevision";
+import Recepciones from "./pages/operaciones/Recepciones";
+import MiHistorial from "./pages/tecnico/MiHistorial";
 
 // Paneles
-import DashboardAdministrador from "./pages/DashboardAdministrador";
-import DashboardTecnico from "./pages/DashboardTecnico";
-import DashboardOperador from "./pages/DashboardOperador";
+import DashboardAdministrador from "./pages/dashboards/DashboardAdministrador";
+import DashboardTecnico from "./pages/dashboards/DashboardTecnico";
+import DashboardOperador from "./pages/dashboards/DashboardOperador";
 
-// Módulos generales
-import Dispositivos from "./pages/Dispositivos";
-import CentrosAcopio from "./pages/CentrosAcopio";
-import Inventario from "./pages/Inventario";
-import Recolecciones from "./pages/Recolecciones";
-import Evaluaciones from "./pages/Evaluaciones";
-import Tratamientos from "./pages/Tratamientos";
-import BandejaTrabajo from "./pages/BandejaTrabajo";
-import SolicitudesRecibidas from "./pages/SolicitudesRecibidas";
-import Auditoria from "./pages/Auditoria";
-import Reportes from "./pages/Reportes";
-import Usuarios from "./pages/Usuarios";
-import HistorialMovimientos from "./pages/HistorialMovimientos";
+// Modulos generales
+import Dispositivos from "./pages/modulos/Dispositivos";
+import CentrosAcopio from "./pages/modulos/CentrosAcopio";
+import Inventario from "./pages/modulos/Inventario";
+import Recolecciones from "./pages/modulos/Recolecciones";
+import Evaluaciones from "./pages/modulos/Evaluaciones";
+import Tratamientos from "./pages/modulos/Tratamientos";
 
-// Módulos operativos del operador
-import OperacionesOperador from "./pages/OperacionesOperador";
+// Operaciones
+import BandejaTrabajo from "./pages/operaciones/BandejaTrabajo";
+import OperacionesOperador from "./pages/operaciones/OperacionesOperador";
+import Ingresos from "./pages/operaciones/Ingresos";
+
+// Solicitudes
+import SolicitudesRecibidas from "./pages/solicitudes/SolicitudesRecibidas";
+
+// Administracion
+import Auditoria from "./pages/administracion/Auditoria";
+import Reportes from "./pages/administracion/Reportes";
+import Usuarios from "./pages/administracion/Usuarios";
+import HistorialMovimientos from "./pages/administracion/HistorialMovimientos";
 
 import { ROLE_HOME } from "./config/permissions";
 
+
+// Inicio segun el rol
 function InicioPorRol() {
   const { usuario, autenticado } = useAuth();
 
   if (!autenticado) {
-    return <Navigate to="/login" replace />;
+    return <Inicio />;
   }
 
   return (
@@ -48,6 +61,7 @@ function InicioPorRol() {
   );
 }
 
+// Panel segun el rol
 function PanelPorRol() {
   const { usuario } = useAuth();
 
@@ -66,97 +80,61 @@ function PanelPorRol() {
   }
 }
 
-function RutaProtegida({ children, roles }) {
-  return (
-    <ProtectedRoute allowedRoles={roles}>
-      {children}
-    </ProtectedRoute>
-  );
-}
-
+// Rutas de la aplicacion
 function RutasAplicacion() {
   return (
     <Routes>
-      {/* Ruta pública */}
+
+      {/* Rutas publicas */}
+      <Route path="/" element={<InicioPorRol />} />
       <Route path="/login" element={<Login />} />
 
-      {/* Redirección inicial */}
-      <Route path="/" element={<InicioPorRol />} />
+      <Route
+        path="/solicitar-revision"
+        element={<SolicitudRevision />}
+      />
 
-      {/* Módulos privados */}
+      {/* Todas las rutas privadas consultan ROUTE_PERMISSIONS */}
       <Route
         element={
-          <RutaProtegida
-            roles={["ADMINISTRADOR", "TECNICO", "OPERADOR"]}
-          >
+          <ProtectedRoute>
             <Layout />
-          </RutaProtegida>
+          </ProtectedRoute>
         }
       >
+        {/* Paneles */}
         <Route path="/dashboard" element={<PanelPorRol />} />
 
+        {/* Modulos generales */}
         <Route path="/dispositivos" element={<Dispositivos />} />
-
         <Route path="/inventario" element={<Inventario />} />
-
         <Route
           path="/historial-movimientos"
           element={<HistorialMovimientos />}
         />
-      </Route>
 
-      {/* Administrador y operador */}
-      <Route
-        element={
-          <RutaProtegida roles={["ADMINISTRADOR", "OPERADOR"]}>
-            <Layout />
-          </RutaProtegida>
-        }
-      >
+        {/* Centros y operaciones */}
         <Route path="/centros" element={<CentrosAcopio />} />
-        <Route path="/recepciones" element={<OperacionesOperador />} />
-        <Route path="/ingresos" element={<OperacionesOperador />} />
-        <Route path="/salidas" element={<OperacionesOperador />} />
-        <Route path="/transferencias" element={<OperacionesOperador />} />
+        <Route path="/recepciones" element={<Recepciones />} />
+        <Route path="/ingresos" element={<Ingresos />} />
+        <Route path="/salidas" element={<Salidas />} />
+        <Route path="/transferencias" element={<Transferencias />} />
         <Route path="/evidencias" element={<OperacionesOperador />} />
-      </Route>
 
-      {/* Administrador y técnico */}
-      <Route
-        element={
-          <RutaProtegida roles={["ADMINISTRADOR", "TECNICO"]}>
-            <Layout />
-          </RutaProtegida>
-        }
-      >
+        {/* Procesos tecnicos */}
         <Route path="/recolecciones" element={<Recolecciones />} />
         <Route path="/evaluaciones" element={<Evaluaciones />} />
         <Route path="/tratamientos" element={<Tratamientos />} />
-      </Route>
 
-      {/* Solo técnico */}
-      <Route
-        element={
-          <RutaProtegida roles={["TECNICO"]}>
-            <Layout />
-          </RutaProtegida>
-        }
-      >
+        {/* Bandeja del tecnico */}
         <Route path="/bandeja-trabajo" element={<BandejaTrabajo />} />
         <Route
           path="/solicitudes-recibidas"
           element={<SolicitudesRecibidas />}
         />
-      </Route>
+        <Route path="/mi-historial" element={<MiHistorial />} />
 
-      {/* Solo administrador */}
-      <Route
-        element={
-          <RutaProtegida roles={["ADMINISTRADOR"]}>
-            <Layout />
-          </RutaProtegida>
-        }
-      >
+        {/* Administracion */}
         <Route path="/reportes" element={<Reportes />} />
         <Route path="/auditoria" element={<Auditoria />} />
         <Route path="/usuarios" element={<Usuarios />} />
@@ -164,18 +142,21 @@ function RutasAplicacion() {
 
       {/* Rutas inexistentes */}
       <Route path="*" element={<InicioPorRol />} />
+
     </Routes>
   );
 }
 
+// Componente principal
 function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <AuthProvider>
         <RutasAplicacion />
       </AuthProvider>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 
 export default App;
+

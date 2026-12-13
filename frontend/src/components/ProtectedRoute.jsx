@@ -1,6 +1,10 @@
+
 import { Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
-import { ROLE_HOME } from "../config/permissions";
+import {
+  ROLE_HOME,
+  ROUTE_PERMISSIONS
+} from "../config/permissions";
 
 function ProtectedRoute({ children, allowedRoles }) {
   const { usuario, autenticado } = useAuth();
@@ -16,9 +20,12 @@ function ProtectedRoute({ children, allowedRoles }) {
     );
   }
 
+  const rolesPermitidos =
+    allowedRoles ?? ROUTE_PERMISSIONS[location.pathname];
+
   if (
-    allowedRoles &&
-    !allowedRoles.includes(usuario?.rol)
+    !rolesPermitidos ||
+    !rolesPermitidos.includes(usuario?.rol)
   ) {
     return (
       <Navigate

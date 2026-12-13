@@ -1,13 +1,37 @@
-import { useEffect, useState } from "react";
-import api from "../services/api";
-
+import { useState } from "react";
 import { AuthContext } from "./useAuth";
+
+const DEMO_USERS = [
+  {
+    id: 1,
+    nombre: "Administrador",
+    email: "admin@ecoraee.com",
+    password: "Admin123!",
+    rol: "ADMINISTRADOR",
+    activo: true
+  },
+  {
+    id: 2,
+    nombre: "Técnico",
+    email: "tecnico@ecoraee.com",
+    password: "Tecnico123!",
+    rol: "TECNICO",
+    activo: true
+  },
+  {
+    id: 3,
+    nombre: "Operador",
+    email: "operador@ecoraee.com",
+    password: "Operador123!",
+    rol: "OPERADOR",
+    activo: true
+  }
+];
 
 function obtenerUsuarioGuardado() {
   try {
-    return sessionStorage.getItem("ecoraee_token")
-      ? JSON.parse(sessionStorage.getItem("ecoraee_usuario"))
-      : null;
+    const usuario = sessionStorage.getItem("ecoraee_usuario");
+    return usuario ? JSON.parse(usuario) : null;
   } catch {
     return null;
   }
@@ -16,36 +40,55 @@ function obtenerUsuarioGuardado() {
 export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(obtenerUsuarioGuardado);
 
+  function login(email, password) {
+    const usuarioEncontrado = DEMO_USERS.find(
+      (user) =>
+        user.email.toLowerCase() === email.trim().toLowerCase() &&
+        user.password === password &&
+        user.activo
+    );
+
+    if (!usuarioEncontrado) {
+      return {
+        success: false,
+        message: "Correo o contraseña incorrectos."
+      };
+    }
+
+    const datosUsuario = {
+      id: usuarioEncontrado.id,
+      nombre: usuarioEncontrado.nombre,
+      email: usuarioEncontrado.email,
+      rol: usuarioEncontrado.rol
+    };
+
+    sessionStorage.setItem(
+      "ecoraee_usuario",
+      JSON.stringify(datosUsuario)
+    );
+
+    setUsuario(datosUsuario);
+
+    return {
+      success: true,
+      usuario: datosUsuario
+    };
+  }
+
   function logout() {
-    sessionStorage.removeItem("ecoraee_token");
     sessionStorage.removeItem("ecoraee_usuario");
     setUsuario(null);
   }
 
-  useEffect(() => {
-    window.addEventListener("ecoraee-sesion-vencida", logout);
-    return () => window.removeEventListener("ecoraee-sesion-vencida", logout);
-  }, []);
-
-  async function login(email, password) {
-    try {
-      const { user, access_token } = await api.post("/auth/login", {
-        email: email.trim().toLowerCase(), password
-      });
-      const datosUsuario = {
-        id: user.id, nombre: user.name, email: user.email, rol: user.role
-      };
-      sessionStorage.setItem("ecoraee_token", access_token);
-      sessionStorage.setItem("ecoraee_usuario", JSON.stringify(datosUsuario));
-      setUsuario(datosUsuario);
-      return { success: true, usuario: datosUsuario };
-    } catch (error) {
-      return { success: false, message: error.message };
-    }
-  }
-
   return (
-    <AuthContext.Provider value={{ usuario, login, logout, autenticado: Boolean(usuario) }}>
+    <AuthContext.Provider
+      value={{
+        usuario,
+        login,
+        logout,
+        autenticado: Boolean(usuario)
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
